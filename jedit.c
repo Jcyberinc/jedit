@@ -57,10 +57,10 @@ void cmdexecute(FILE *f, int command, int arg) {
       exit(0);
       break;
     case VIEW:
-      if (arg == 1) {
-        view_contents(f, 1);
+      if ((arg == 1) || (arg == 0)) {
+       view_contents(f, arg);
       } else {
-        view_contents(f, 0);
+        printf("Valid arguments are 0 and 1 (linecount disabled/enabled)\n");
       }
       break;
     case EDIT:
@@ -78,19 +78,19 @@ void cmdexecute(FILE *f, int command, int arg) {
 
 int main(int argc, char *argv[]) {
   FILE *f;
-  if (access(argv[1], F_OK) == 0) {
-    f = fopen(argv[1], "r+");
-  } else {
-    if (!(f = fopen(argv[1], "w+"))) {
-      printf("Invalid filepath\n");
-      exit(1);
-    }
-  }
   char buffer[100];
   char command[50];
   int arg;
   printf("jedit> ");
   while (fgets(buffer, 100, stdin) != NULL) {
+    if (access(argv[1], F_OK) == 0) {
+      f = fopen(argv[1], "r+");
+    } else {
+      if (!(f = fopen(argv[1], "w+"))) {
+        printf("Invalid filepath\n");
+        exit(1);
+      }
+    }
     arg = 0;
     sscanf(buffer, "%s %d", command, &arg);
 
@@ -101,7 +101,7 @@ int main(int argc, char *argv[]) {
   fclose(f);
 }
 
-// TO_DO: FIX LINE EDIT LOGIC
+// TO_DO: IMPROVE EDIT LOGIC
 void edit_line(FILE *f, int line) {
   fseek(f, 0L, SEEK_END);
   long end = ftell(f);
@@ -119,27 +119,33 @@ void edit_line(FILE *f, int line) {
     printf("provide a valid line number!\n");
   } else {
     int i = 1;
+    char buff[1000];
     long lastlinecur = 0;
     int done = 0;
     while ((fgets(buff, end, f) != NULL) && (done != 1)) {
       if (line == i) {
-        char restoffile[end + 1];
+        char restoffile[10000];
+        int roflength = 0;
         while (fgets(buff, end, f) != NULL) {
-          sprintf(restoffile + strlen(restoffile), "%s", buff);
+          sprintf(restoffile + roflength, "%s", buff);
+          roflength = strlen(restoffile);
         }
-        fseek(f, lastlinecur - 1, SEEK_SET);
+        fseek(f, lastlinecur, SEEK_SET);
         printf("> ");
         char s[1000];
         fgets(s, 1000, stdin);
         fprintf(f, s);
         fprintf(f, restoffile);
+        int pos = ftell(f);
+        ftruncate(fileno(f), pos);
         done = 1;
       }
       lastlinecur = ftell(f);
       i++;
     }
-
   }
+
+  fclose(f);
 }
 
 void view_contents(FILE *f, int linecount) {
@@ -156,6 +162,7 @@ void view_contents(FILE *f, int linecount) {
       printf("%s", buff);
     }
   }
+  fclose(f);
 }
 
 void append_text(FILE *f) {
@@ -164,10 +171,12 @@ void append_text(FILE *f) {
   char s[1000];
   fgets(s, 1000, stdin);
   fprintf(f, s);
+  fclose(f);
 }
 
 
 // TO-DO: Process arrow key presses and keep history of commands
+/*
 void arrowparse() {
     char c;
     char c2;
@@ -231,3 +240,4 @@ void arrowparse() {
 
     return 0;
 }
+*/
