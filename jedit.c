@@ -26,6 +26,7 @@ void append_text(FILE *f);  // Append text to end of file
 void view_contents(FILE *f, int linecount); // Print contents of file (0: no line count, 1: lines count visisble)
 void edit_line(FILE *f, int line); // WIP: Replace the contents of a given line
 int cmdparse(char command[50]); // Match command string to integer representation
+void cmdexecute(FILE *f, int command, int arg);
 void arrowparse(); // WIP: Handle arrow inputs for command line history buffer
 
 void cmdlist() {
@@ -46,25 +47,8 @@ int cmdparse(char command[50]) {
   }
 }
 
-int main(int argc, char *argv[]) {
-  FILE *f;
-  if (access(argv[1], F_OK) == 0) {
-    f = fopen(argv[1], "r+");
-  } else {
-    if (!(f = fopen(argv[1], "w+"))) {
-      printf("Invalid filepath\n");
-      exit(1);
-    }
-  }
-  char buffer[100];
-  char command[50];
-  int arg;
-  printf("jedit> ");
-  while (fgets(buffer, 100, stdin) != NULL) {
-    arg = 0;
-    sscanf(buffer, "%s %d", command, &arg);
-
-    switch (cmdparse(command)) {
+void cmdexecute(FILE *f, int command, int arg) {
+    switch (command) {
     case APPEND:
       append_text(f);
       break;
@@ -90,6 +74,27 @@ int main(int argc, char *argv[]) {
       cmdlist();
       break;
     }
+}
+
+int main(int argc, char *argv[]) {
+  FILE *f;
+  if (access(argv[1], F_OK) == 0) {
+    f = fopen(argv[1], "r+");
+  } else {
+    if (!(f = fopen(argv[1], "w+"))) {
+      printf("Invalid filepath\n");
+      exit(1);
+    }
+  }
+  char buffer[100];
+  char command[50];
+  int arg;
+  printf("jedit> ");
+  while (fgets(buffer, 100, stdin) != NULL) {
+    arg = 0;
+    sscanf(buffer, "%s %d", command, &arg);
+
+    cmdexecute(f, cmdparse(command), arg);
 
     printf("jedit> ");
   }
