@@ -108,7 +108,6 @@ int main(int argc, char *argv[]) {
   fclose(f);
 }
 
-// TO_DO: FIX BUG WHEN EDITING LAST LINE
 void edit_line(FILE *f, int line) {
   fseek(f, 0L, SEEK_END);
   long end = ftell(f);
@@ -134,6 +133,9 @@ void edit_line(FILE *f, int line) {
       fgets(s, 1000, stdin);
       fprintf(f, s);
       fprintf(f, restoffile);
+      for (int i = 0; i < strlen(restoffile); i++) {
+        restoffile[i] = -'\0';
+      }
       int pos = ftell(f);
       ftruncate(fileno(f), pos);
       done = 1;
