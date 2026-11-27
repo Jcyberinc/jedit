@@ -1,5 +1,5 @@
 jedit:
-	gcc ./src/jedit.c -o jedit
+	gcc ./src/*.c -o jedit
 
 clean:
 	rm jedit test

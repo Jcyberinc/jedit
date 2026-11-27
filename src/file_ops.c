@@ -1,0 +1,74 @@
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include "file_ops.h"
+
+void edit_line(FILE *f, int line) {
+  fseek(f, 0L, SEEK_END);
+  long end = ftell(f);
+  rewind(f);
+
+  int i = 1;
+  char buff[1000];
+  long lastlinecur = 0;
+  int done = 0;
+
+  while ((fgets(buff, end, f) != NULL) && (done != 1)) {
+    if (line == i) {
+      char restoffile[10000];
+      int roflength = 0;
+      while (fgets(buff, end, f) != NULL) {
+        sprintf(restoffile + roflength, "%s", buff);
+        roflength = strlen(restoffile);
+      }
+      fseek(f, lastlinecur, SEEK_SET);
+      printf("> ");
+      char s[1000];
+      fgets(s, 1000, stdin);
+      fprintf(f, s);
+      fprintf(f, restoffile);
+      for (int i = 0; i < strlen(restoffile); i++) {
+        restoffile[i] = -'\0';
+      }
+      int pos = ftell(f);
+      ftruncate(fileno(f), pos);
+      done = 1;
+    }
+    lastlinecur = ftell(f);
+    i++;
+  }
+
+  if (done == 0) {
+    printf("provide a valid line number!\n");
+
+  }
+
+  fclose(f);
+}
+
+void view_contents(FILE *f, int linecount) {
+  fseek(f, 0L, SEEK_END);
+  long end = ftell(f);
+  rewind(f);
+  char buff[end + 1];
+  int i = 1;
+  while (fgets(buff, end, f) != NULL) {
+    if (linecount == 1) {
+      printf("%4d  %s", i, buff);
+      i++;
+    } else {
+      printf("%s", buff);
+    }
+  }
+  fclose(f);
+}
+
+void append_text(FILE *f) {
+  printf("> ");
+  fseek(f, 0L, SEEK_END);
+  char s[1000];
+  fgets(s, 1000, stdin);
+  fprintf(f, s);
+  fclose(f);
+}
