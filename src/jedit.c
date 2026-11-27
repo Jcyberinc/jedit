@@ -9,13 +9,9 @@
 #define VIEW 3
 #define EDIT 4
 
-// TO_DO: FIX BUG WHEN EDITING LAST LINE
-
-
 /* MASTER TO-DO LIST:
 
  1. Implement command history and arrow key navigation.
- 2. Fix line edit logic.
  - Config file ~/.jedit/config
  - Make array sizes make sense (dynamic allocation and such)
  - Store commands as some sort of map and iterate over it where ideal.
@@ -123,7 +119,6 @@ void edit_line(FILE *f, int line) {
       char restoffile[10000];
       int roflength = 0;
       while (fgets(buff, end, f) != NULL) {
-        printf(buff);
         sprintf(restoffile + roflength, "%s", buff);
         roflength = strlen(restoffile);
       }
