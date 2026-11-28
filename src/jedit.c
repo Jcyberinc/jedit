@@ -86,6 +86,14 @@ int main(int argc, char *argv[]) {
   }
 }
 
+
+
+/* Potential idea for arrow parsing:
+Seperate prompt and typing logic into function (jedit> and the typing part)
+the function prints the prompt, does all the fun termio stuff, allows normal typing, manages buffer with arrow keys
+outputs the typed line as a char[20] (pass char into fgets, update that variable at the end of while loop)
+*/
+
 /*
 void arrowparse() {
     char c;

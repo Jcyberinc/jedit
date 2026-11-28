@@ -1,8 +1,13 @@
 # jedit
 c text editor project
 
-TO-DO LIST:
 
+
+Current goals:
+Add methods to dyanmic char arrays that are conducive to working with files.
+
+
+TO-DO LIST:
  - Make array sizes make sense (dynamic allocation and such)
  - Store commands as some sort of map and iterate over it where ideal.
  - Implement command history and arrow key navigation.
