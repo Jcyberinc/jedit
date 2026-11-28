@@ -17,7 +17,7 @@ void cmdlist() {
   printf("Valid commands:\nappend\nview (arg 1 displays line count)\nedit [linenumber]\nexit\n");
 }
 
-int cmdparse(char command[50]) {
+int cmdparse(char command[10]) {
   if (strcmp(command, "append") == 0) {
     return APPEND;
   } else if (strcmp(command, "exit") == 0) {
@@ -61,6 +61,10 @@ void cmdexecute(FILE *f, int command, int arg) {
 }
 
 int main(int argc, char *argv[]) {
+  char buffer[20];
+  char command[10];
+  int arg;
+
   FILE *f;
   if (access(argv[1], F_OK) == 0) {
     f = fopen(argv[1], "r+");
@@ -70,20 +74,16 @@ int main(int argc, char *argv[]) {
       exit(1);
     }
   }
-  char buffer[100];
-  char command[50];
-  int arg;
+
   printf("jedit> ");
-  while (fgets(buffer, 100, stdin) != NULL) {
+
+  while (fgets(buffer, 20, stdin) != NULL) {
     f = fopen(argv[1], "r+");
     arg = 0;
     sscanf(buffer, "%s %d", command, &arg);
-
     cmdexecute(f, cmdparse(command), arg);
-
     printf("jedit> ");
   }
-  fclose(f);
 }
 
 /*

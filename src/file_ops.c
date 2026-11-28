@@ -2,6 +2,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <unistd.h>
+#include "dynarr.h"
 #include "file_ops.h"
 
 void edit_line(FILE *f, int line) {
@@ -72,3 +73,4 @@ void append_text(FILE *f) {
   fprintf(f, s);
   fclose(f);
 }
+
