@@ -5,6 +5,7 @@
 #include <termios.h>
 #include "jedit.h"
 #include "file_ops.h"
+#include "dynarr.h"
 
 enum CMD {
   APPEND = 1,

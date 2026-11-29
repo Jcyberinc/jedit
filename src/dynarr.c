@@ -1,11 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "dynarr.h"
-
-struct CharArr {
-  char *chars;
-  int capacity;
-};
 
 CharArr charArrInit(int capacity) {
   CharArr array;
@@ -31,12 +27,20 @@ CharArr charArrStringInit(char *string) {
   return array;
 }
 
+
 void charArrInsert(CharArr *array, int index, char c) {
   while (index >= array->capacity) {
     array->capacity = array->capacity * 2;
     array->chars = realloc(array->chars, array->capacity*sizeof(char));
   }
   array->chars[index] = c;
+}
+
+void charArrAppendString(CharArr *array, char *string, int offset) {
+  int length = strlen(string);
+  for (int i = 0; i < length; i++) {
+    charArrInsert(array, i + offset, string[i]);
+  }
 }
 
 char charArrGet(CharArr array, int index) {

@@ -5,33 +5,49 @@
 #include "dynarr.h"
 #include "file_ops.h"
 
+/* TO-DO:
+
+replace current fgets stdin s[1000] routine with solution that accounts for lines over 1000 chars
+maybe make buffer solution in view_contents more elegant
+
+besides this, edit_line is good?
+
+
+idea for how to deal with fgets problem,
+
+make charArr func that takes a chararr and a buff of set length, size and stream
+does the while loop and sets file to entirety of stream
+
+
+*/
+
+
 void edit_line(FILE *f, int line) {
   fseek(f, 0L, SEEK_END);
   long end = ftell(f);
   rewind(f);
 
   int i = 1;
-  char buff[1000];
+  char buff[1024];
   long lastlinecur = 0;
   int done = 0;
 
-  while ((fgets(buff, end, f) != NULL) && (done != 1)) {
+  CharArr restoffile = charArrInit(2);
+  int roflength = 0;
+
+  while ((fgets(buff, 1024, f) != NULL) && (done != 1)) {
     if (line == i) {
-      char restoffile[10000];
-      int roflength = 0;
-      while (fgets(buff, end, f) != NULL) {
-        sprintf(restoffile + roflength, "%s", buff);
-        roflength = strlen(restoffile);
+      while (fgets(buff, 1024, f) != NULL) {
+        charArrAppendString(&restoffile, buff, roflength);
+        roflength = strlen(charArrContents(restoffile));
       }
       fseek(f, lastlinecur, SEEK_SET);
       printf("> ");
       char s[1000];
       fgets(s, 1000, stdin);
       fprintf(f, s);
-      fprintf(f, restoffile);
-      for (int i = 0; i < strlen(restoffile); i++) {
-        restoffile[i] = -'\0';
-      }
+      char *restoffile_final = charArrContents(restoffile);
+      fprintf(f, restoffile_final);
       int pos = ftell(f);
       ftruncate(fileno(f), pos);
       done = 1;
@@ -42,7 +58,6 @@ void edit_line(FILE *f, int line) {
 
   if (done == 0) {
     printf("provide a valid line number!\n");
-
   }
 
   fclose(f);
