@@ -3,10 +3,13 @@
 #include <string.h>
 #include "dynarrs.h"
 
+
+// CharArr : Struct that contains a char pointer and its capacity, acts as a dynamically sized array of characters the auto increases capacity when used with the following functions.
+
 CharArr charArrInit(int capacity) {
   CharArr array;
   array.capacity = capacity;
-  array.chars = malloc(capacity*sizeof(char));
+  array.chars = calloc(capacity, sizeof(char));
   return array;
 }
 
@@ -17,7 +20,7 @@ CharArr charArrStringInit(char *string) {
     i++;
   }
   array.capacity = i+1;
-  array.chars = malloc((i+1)*sizeof(char));
+  array.chars = calloc(i+1, sizeof(char));
   i = 0;
   while(string[i] != '\0') {
     array.chars[i] = string[i];
@@ -35,7 +38,7 @@ void charArrInsert(CharArr *array, int index, char c) {
   array->chars[index] = c;
 }
 
-void charArrAppendString(CharArr *array, char *string, int offset) {
+void charArrInsertString(CharArr *array, char *string, int offset) {
   int length = strlen(string);
   for (int i = 0; i < length; i++) {
     charArrInsert(array, i + offset, string[i]);
@@ -49,6 +52,15 @@ char charArrGet(CharArr array, int index) {
 char* charArrContents(CharArr array) {
   return array.chars;
 }
+
+void charArrFree(CharArr *array) {
+  free(array->chars);
+  array->chars = NULL;
+  array->capacity = 0;
+}
+
+
+// StringArr : Struct that contains a CharArr and a length integer. Assumes contents will always be a single string of length, length. The following functions interface with StringArrs.
 
 StringArr emptyStringArrInit() {
   StringArr array;
@@ -72,7 +84,7 @@ void stringArrPut(StringArr *array, char c) {
 
 void stringArrAppend(StringArr *array, char *string) {
   int string_length = strlen(string);
-  charArrAppendString(&(array->array), string, array->length);
+  charArrInsertString(&(array->array), string, array->length);
   array->length = array->length + string_length;
   charArrInsert(&(array->array), array->length, '\0');
 }
@@ -86,3 +98,7 @@ char* stringArrContents(StringArr array) {
 }
 
 
+void stringArrFree(StringArr *array) {
+  charArrFree(&(array->array));
+  array->length = 0;
+}

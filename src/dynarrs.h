@@ -12,11 +12,13 @@ CharArr charArrStringInit(char *string);
 
 void charArrInsert(CharArr *array, int index, char c);
 
-void charArrAppendString(CharArr *array, char *string, int offset);
+void charArrInsertString(CharArr *array, char *string, int offset);
 
 char charArrGet(CharArr array, int index);
 
 char* charArrContents(CharArr array);
+
+void charArrFree(CharArr *array);
 
 typedef struct StringArr {
   CharArr array;
@@ -34,5 +36,7 @@ void stringArrAppend(StringArr *array, char *string);
 char stringArrGet(StringArr array, int index);
 
 char* stringArrContents(StringArr array);
+
+void stringArrFree(StringArr *array);
 
 #endif

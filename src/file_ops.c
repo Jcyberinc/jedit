@@ -58,6 +58,7 @@ void edit_line(FILE *f, int line) {
     printf("provide a valid line number!\n");
   }
 
+  stringArrFree(&restoffile);
   fclose(f);
 }
 

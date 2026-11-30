@@ -2,7 +2,6 @@
 c text editor project
 
 
-
 Current goals:
 Add methods to dyanmic char arrays that are conducive to working with files.
 
