@@ -2,7 +2,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <unistd.h>
-#include "dynchararr.h"
+#include "dynarrs.h"
 #include "file_ops.h"
 
 /* TO-DO:

@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "dynchararr.h"
+#include "dynarrs.h"
 
 CharArr charArrInit(int capacity) {
   CharArr array;

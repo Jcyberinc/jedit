@@ -1,5 +1,5 @@
-#ifndef DYNCHARARR_H
-#define DYNCHARARR_H
+#ifndef DYNARRS_H
+#define DYNARRS_H
 
 typedef struct CharArr {
   char *chars;
