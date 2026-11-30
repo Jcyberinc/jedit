@@ -2,7 +2,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <unistd.h>
-#include "dynarr.h"
+#include "dynchararr.h"
 #include "file_ops.h"
 
 /* TO-DO:
@@ -32,21 +32,19 @@ void edit_line(FILE *f, int line) {
   long lastlinecur = 0;
   int done = 0;
 
-  CharArr restoffile = charArrInit(2);
-  int roflength = 0;
+  StringArr restoffile = emptyStringArrInit();
 
   while ((fgets(buff, 1024, f) != NULL) && (done != 1)) {
     if (line == i) {
       while (fgets(buff, 1024, f) != NULL) {
-        charArrAppendString(&restoffile, buff, roflength);
-        roflength = strlen(charArrContents(restoffile));
+        stringArrAppend(&restoffile, buff);
       }
       fseek(f, lastlinecur, SEEK_SET);
       printf("> ");
       char s[1000];
       fgets(s, 1000, stdin);
       fprintf(f, s);
-      char *restoffile_final = charArrContents(restoffile);
+      char *restoffile_final = stringArrContents(restoffile);
       fprintf(f, restoffile_final);
       int pos = ftell(f);
       ftruncate(fileno(f), pos);

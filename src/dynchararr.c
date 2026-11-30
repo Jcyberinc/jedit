@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "dynarr.h"
+#include "dynchararr.h"
 
 CharArr charArrInit(int capacity) {
   CharArr array;
@@ -27,7 +27,6 @@ CharArr charArrStringInit(char *string) {
   return array;
 }
 
-
 void charArrInsert(CharArr *array, int index, char c) {
   while (index >= array->capacity) {
     array->capacity = array->capacity * 2;
@@ -50,3 +49,40 @@ char charArrGet(CharArr array, int index) {
 char* charArrContents(CharArr array) {
   return array.chars;
 }
+
+StringArr emptyStringArrInit() {
+  StringArr array;
+  array.array = charArrInit(2);
+  array.length = 0;
+  return array;
+}
+
+StringArr stringArrInit(char *string) {
+  StringArr array;
+  array.array = charArrStringInit(string);
+  array.length = strlen(charArrContents(array.array));
+  return array;
+}
+
+void stringArrPut(StringArr *array, char c) {
+  charArrInsert(&(array->array), array->length, c);
+  array->length = array->length + 1;
+  charArrInsert(&(array->array), array->length, '\0');
+}
+
+void stringArrAppend(StringArr *array, char *string) {
+  int string_length = strlen(string);
+  charArrAppendString(&(array->array), string, array->length);
+  array->length = array->length + string_length;
+  charArrInsert(&(array->array), array->length, '\0');
+}
+
+char stringArrGet(StringArr array, int index) {
+  return charArrGet(array.array, index);
+}
+
+char* stringArrContents(StringArr array) {
+  return charArrContents(array.array);
+}
+
+
