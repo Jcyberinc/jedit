@@ -79,6 +79,21 @@ void view_contents(FILE *f, int linecount) {
   fclose(f);
 }
 
+void view_line(FILE *f, int line) {
+  fseek(f, 0L, SEEK_END);
+  long end = ftell(f);
+  rewind(f);
+  char buff[end + 1];
+  int i = 1;
+  while (fgets(buff, end, f) != NULL) {
+    if (i == line) {
+      printf("%s", buff);
+    }
+    i++;
+  }
+  fclose(f);
+}
+
 void append_text(FILE *f) {
   printf("> ");
   fseek(f, 0L, SEEK_END);

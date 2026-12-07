@@ -10,6 +10,7 @@ enum CMD {
   APPEND = 1,
   PROGEXIT,
   VIEW,
+  VIEWLINE,
   EDIT
 };
 
@@ -18,6 +19,7 @@ void cmdlist() {
          "append\n"
          "view [0/1]\n"
          "edit [linenumber]\n"
+         "viewline [linenumber] (alias: vl)\n"
          "exit\n");
 }
 
@@ -28,6 +30,8 @@ int cmdparse(char command[10]) {
     return PROGEXIT;
   } else if (strcmp(command, "view") == 0) {
     return VIEW;
+  } else if ((strcmp(command, "viewline") == 0) || (strcmp(command, "vl") == 0)) {
+    return VIEWLINE;
   } else if (strcmp(command, "edit") == 0) {
     return EDIT;
   } else {
@@ -53,6 +57,9 @@ void cmdexecute(FILE *f, int command, int arg) {
     } else {
       printf("Valid arguments are 0 and 1 (linecount disabled/enabled)\n");
     }
+    break;
+  case VIEWLINE:
+    view_line(f, arg);
     break;
   case PROGEXIT:
     fclose(f);
