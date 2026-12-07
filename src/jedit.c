@@ -14,7 +14,11 @@ enum CMD {
 };
 
 void cmdlist() {
-  printf("Valid commands:\nappend\nview (arg 1 displays line count)\nedit [linenumber]\nexit\n");
+  printf("Valid commands:\n"
+         "append\n"
+         "view [0/1]\n"
+         "edit [linenumber]\n"
+         "exit\n");
 }
 
 int cmdparse(char command[10]) {
