@@ -5,23 +5,6 @@
 #include "dynarrs.h"
 #include "file_ops.h"
 
-/* TO-DO:
-
-replace current fgets stdin s[1000] routine with solution that accounts for lines over 1000 chars
-maybe make buffer solution in view_contents more elegant
-
-besides this, edit_line is good?
-
-
-idea for how to deal with fgets problem,
-
-make charArr func that takes a chararr and a buff of set length, size and stream
-does the while loop and sets file to entirety of stream
-
-
-*/
-
-
 void edit_line(FILE *f, int line) {
   fseek(f, 0L, SEEK_END);
   long end = ftell(f);
@@ -41,11 +24,14 @@ void edit_line(FILE *f, int line) {
       }
       fseek(f, lastlinecur, SEEK_SET);
       printf("> ");
-      char s[1000];
-      fgets(s, 1000, stdin);
-      fprintf(f, s);
+
+
+      StringArr input = stringArrFromInput();
+      fprintf(f, "%s", stringArrContents(input));
+      stringArrFree(&input);
+
       char *restoffile_final = stringArrContents(restoffile);
-      fprintf(f, restoffile_final);
+      fprintf(f, "%s", restoffile_final);
       int pos = ftell(f);
       ftruncate(fileno(f), pos);
       done = 1;
@@ -96,10 +82,12 @@ void view_line(FILE *f, int line) {
 
 void append_text(FILE *f) {
   printf("> ");
+
   fseek(f, 0L, SEEK_END);
-  char s[1000];
-  fgets(s, 1000, stdin);
-  fprintf(f, s);
+
+  StringArr input = stringArrFromInput();
+  fprintf(f, "%s", stringArrContents(input));
+  stringArrFree(&input);
+
   fclose(f);
 }
-

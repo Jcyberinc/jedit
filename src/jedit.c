@@ -95,6 +95,8 @@ int main(int argc, char *argv[]) {
     cmdexecute(f, cmdparse(command), arg);
     printf("jedit> ");
   }
+
+  return 0;
 }
 
 

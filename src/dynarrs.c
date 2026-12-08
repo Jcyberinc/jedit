@@ -3,7 +3,6 @@
 #include <string.h>
 #include "dynarrs.h"
 
-
 // CharArr : Struct that contains a char pointer and its capacity, acts as a dynamically sized array of characters the auto increases capacity when used with the following functions.
 
 CharArr charArrInit(int capacity) {
@@ -59,7 +58,6 @@ void charArrFree(CharArr *array) {
   array->capacity = 0;
 }
 
-
 // StringArr : Struct that contains a CharArr and a length integer. Assumes contents will always be a single string of length, length. The following functions interface with StringArrs.
 
 StringArr emptyStringArrInit() {
@@ -101,4 +99,36 @@ char* stringArrContents(StringArr array) {
 void stringArrFree(StringArr *array) {
   charArrFree(&(array->array));
   array->length = 0;
+}
+
+StringArr stringArrFromStream(FILE *f) {
+  StringArr array = emptyStringArrInit();
+
+  char buff[32];
+
+  while (fgets(buff, 32, f) != NULL) {
+    stringArrAppend(&array, buff);
+  }
+
+  return array;
+}
+
+StringArr stringArrFromInput() {
+  StringArr array = emptyStringArrInit();
+
+  char buff[32];
+
+  while (fgets(buff, 32, stdin) != NULL) {
+    stringArrAppend(&array, buff);
+
+    for (int i = 0; i < 32; i++) {
+      if (buff[i] == '\n') {
+        goto return_array;
+      }
+    }
+
+  }
+
+  return_array:
+  return array;
 }

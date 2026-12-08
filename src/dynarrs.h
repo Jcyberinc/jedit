@@ -39,4 +39,8 @@ char* stringArrContents(StringArr array);
 
 void stringArrFree(StringArr *array);
 
+StringArr stringArrFromStream(FILE *f);
+
+StringArr stringArrFromInput();
+
 #endif
