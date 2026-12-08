@@ -5,6 +5,7 @@
 #include <termios.h>
 #include "jedit.h"
 #include "file_ops.h"
+#include "dynarrs.h"
 
 enum CMD {
   APPEND = 1,
@@ -72,7 +73,6 @@ void cmdexecute(FILE *f, int command, int arg) {
 }
 
 int main(int argc, char *argv[]) {
-  char buffer[20];
   char command[10];
   int arg;
 
@@ -88,11 +88,18 @@ int main(int argc, char *argv[]) {
 
   printf("jedit> ");
 
-  while (fgets(buffer, 20, stdin) != NULL) {
+  while (1) {
+    StringArr input_arr = stringArrFromInput();
+    char *input = stringArrContents(input_arr);
+
     f = fopen(argv[1], "r+");
+
     arg = 0;
-    sscanf(buffer, "%s %d", command, &arg);
+    sscanf(input, "%s %d", command, &arg);
     cmdexecute(f, cmdparse(command), arg);
+
+    stringArrFree(&input_arr);
+
     printf("jedit> ");
   }
 
