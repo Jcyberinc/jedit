@@ -5,7 +5,20 @@
 #include "dynarrs.h"
 #include "file_ops.h"
 
-void edit_line(FILE *f, int line) {
+void insert_from_input(FILE *f) {
+  StringArr input = stringArrFromInput();
+  fprintf(f, "%s", stringArrContents(input));
+  stringArrFree(&input);
+}
+
+void append_text(FILE *f) {
+  printf("> ");
+  fseek(f, 0L, SEEK_END);
+  insert_from_input(f);
+  fclose(f);
+}
+
+void insert_line(FILE *f, int line, int destructive) {
   fseek(f, 0L, SEEK_END);
   long end = ftell(f);
   rewind(f);
@@ -19,17 +32,13 @@ void edit_line(FILE *f, int line) {
 
   while ((fgets(buff, 1024, f) != NULL) && (done != 1)) {
     if (line == i) {
+      if (!destructive) stringArrAppend(&restoffile, buff);
       while (fgets(buff, 1024, f) != NULL) {
         stringArrAppend(&restoffile, buff);
       }
       fseek(f, lastlinecur, SEEK_SET);
       printf("> ");
-
-
-      StringArr input = stringArrFromInput();
-      fprintf(f, "%s", stringArrContents(input));
-      stringArrFree(&input);
-
+      insert_from_input(f);
       char *restoffile_final = stringArrContents(restoffile);
       fprintf(f, "%s", restoffile_final);
       int pos = ftell(f);
@@ -48,46 +57,21 @@ void edit_line(FILE *f, int line) {
   fclose(f);
 }
 
-void view_contents(FILE *f, int linecount) {
+void view_contents(FILE *f, int line, int linecount) {
   fseek(f, 0L, SEEK_END);
   long end = ftell(f);
   rewind(f);
   char buff[end + 1];
   int i = 1;
   while (fgets(buff, end, f) != NULL) {
-    if (linecount == 1) {
-      printf("%4d  %s", i, buff);
-      i++;
-    } else {
-      printf("%s", buff);
-    }
-  }
-  fclose(f);
-}
-
-void view_line(FILE *f, int line) {
-  fseek(f, 0L, SEEK_END);
-  long end = ftell(f);
-  rewind(f);
-  char buff[end + 1];
-  int i = 1;
-  while (fgets(buff, end, f) != NULL) {
-    if (i == line) {
-      printf("%s", buff);
+    if ((line == 0) || (line == i)) {
+      if (linecount == 1) {
+        printf("%4d  %s", i, buff);
+      } else {
+        printf("%s", buff);
+      }
     }
     i++;
   }
-  fclose(f);
-}
-
-void append_text(FILE *f) {
-  printf("> ");
-
-  fseek(f, 0L, SEEK_END);
-
-  StringArr input = stringArrFromInput();
-  fprintf(f, "%s", stringArrContents(input));
-  stringArrFree(&input);
-
   fclose(f);
 }

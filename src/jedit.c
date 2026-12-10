@@ -12,7 +12,8 @@ enum CMD {
   PROGEXIT,
   VIEW,
   VIEWLINE,
-  EDIT
+  EDIT,
+  INSERT
 };
 
 void cmdlist() {
@@ -35,6 +36,8 @@ int cmdparse(char command[10]) {
     return VIEWLINE;
   } else if (strcmp(command, "edit") == 0) {
     return EDIT;
+  } else if (strcmp(command, "insert") == 0) {
+    return INSERT;
   } else {
     return 0;
   }
@@ -49,18 +52,25 @@ void cmdexecute(FILE *f, int command, int arg) {
     if (arg == 0) {
       printf("provide a valid line number!\n");
     } else {
-      edit_line(f, arg);
+      insert_line(f, arg, 1);
+    }
+    break;
+  case INSERT:
+    if (arg == 0) {
+      printf("provide a valid line number!\n");
+    } else {
+      insert_line(f, arg, 0);
     }
     break;
   case VIEW:
     if ((arg == 1) || (arg == 0)) {
-      view_contents(f, arg);
+      view_contents(f, 0, arg);
     } else {
       printf("Valid arguments are 0 and 1 (linecount disabled/enabled)\n");
     }
     break;
   case VIEWLINE:
-    view_line(f, arg);
+    view_contents(f, arg, 0);
     break;
   case PROGEXIT:
     fclose(f);
