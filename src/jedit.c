@@ -21,6 +21,7 @@ void cmdlist() {
          "append\n"
          "view [0/1]\n"
          "edit [linenumber]\n"
+         "insert [linenumber]\n"
          "viewline [linenumber] (alias: vl)\n"
          "exit\n");
 }
@@ -86,12 +87,12 @@ int main(int argc, char *argv[]) {
   char command[10];
   int arg;
 
+  // Create file if needed
   FILE *f;
-  if (access(argv[1], F_OK) == 0) {
-    f = fopen(argv[1], "r+");
-  } else {
+  if (!(access(argv[1], F_OK) == 0)) {
     if (!(f = fopen(argv[1], "w+"))) {
-      printf("Invalid filepath\n");
+      printf("Invalid filepath\n"
+             "Usage: jedit [file]\n");
       exit(1);
     }
   }
