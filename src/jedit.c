@@ -6,6 +6,7 @@
 #include "jedit.h"
 #include "file_ops.h"
 #include "dynarrs.h"
+#include "misc.h"
 
 enum CMD {
   APPEND = 1,
@@ -97,7 +98,7 @@ int main(int argc, char *argv[]) {
     }
   }
 
-  printf("jedit> ");
+  fun_prompt("jedit> ", 75000);
 
   while (1) {
     StringArr input_arr = stringArrFromInput();
@@ -111,13 +112,11 @@ int main(int argc, char *argv[]) {
 
     stringArrFree(&input_arr);
 
-    printf("jedit> ");
+    fun_prompt("jedit> ", 25000);
   }
 
   return 0;
 }
-
-
 
 /* Potential idea for arrow parsing:
 Seperate prompt and typing logic into function (jedit> and the typing part)
