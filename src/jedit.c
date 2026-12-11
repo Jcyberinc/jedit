@@ -28,6 +28,7 @@ void cmdlist() {
          "view [0/1]\n"
          "edit [linenumber]\n"
          "insert [linenumber]\n"
+         "delete [linenumber]\n"
          "viewline [linenumber] (alias: vl)\n"
          "infappend (alias: i)\n"
          "exit\n");
