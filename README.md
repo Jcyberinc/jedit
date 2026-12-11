@@ -1,12 +1,27 @@
 # jedit
 c text editor project
 
-
-Current goals:
-Add methods to dyanmic char arrays that are conducive to working with files.
+Current Status: Working with this design for as long as possible, however, the project desperately needs a bit of a rework
 
 
-TO-DO LIST:
+Before rework:
+Implement termios command history buffer
+
+
+
+
+
+
+Rework needs:
+Handle multiple files?
+Load files into buffers?
+Rework "file ops" to work with buffers, just read the initial file and then write when an actual write command is called?
+
+
+
+
+
+Old TO-DO LIST:
  - Make array sizes make sense (dynamic allocation and such)
  - Store commands as some sort of map and iterate over it where ideal.
  - Implement command history and arrow key navigation.
