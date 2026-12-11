@@ -9,4 +9,6 @@ void view_contents(FILE *f, int line, int linecount); // Print contents of whole
 
 void insert_line(FILE *f, int line, int destructive); // Change the contents of a given line. Destructive determines if current line is preserved or not.
 
+void delete_line(FILE *f, int line); // Delete a line from the file
+
 #endif

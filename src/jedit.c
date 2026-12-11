@@ -18,6 +18,7 @@ enum CMD {
   VIEWLINE,
   EDIT,
   INSERT,
+  DELETE,
   INFAPPEND
 };
 
@@ -45,6 +46,8 @@ int cmdparse(char command[10]) {
     return EDIT;
   } else if (strcmp(command, "insert") == 0) {
     return INSERT;
+  } else if (strcmp(command, "delete") == 0) {
+    return DELETE;
   } else if ((strcmp(command, "infappend") == 0) || (strcmp(command, "i") == 0)) {
     return INFAPPEND;
   } else {
@@ -69,6 +72,13 @@ void cmdexecute(FILE *f, int command, int arg) {
       printf("provide a valid line number!\n");
     } else {
       insert_line(f, arg, 0);
+    }
+    break;
+  case DELETE:
+    if (arg == 0) {
+      printf("provide a valid line number!\n");
+    } else {
+      delete_line(f, arg);
     }
     break;
   case VIEW:

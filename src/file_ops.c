@@ -19,8 +19,6 @@ void append_text(FILE *f) {
 }
 
 void insert_line(FILE *f, int line, int destructive) {
-  fseek(f, 0L, SEEK_END);
-  long end = ftell(f);
   rewind(f);
 
   int i = 1;
@@ -39,6 +37,40 @@ void insert_line(FILE *f, int line, int destructive) {
       fseek(f, lastlinecur, SEEK_SET);
       printf("> ");
       insert_from_input(f);
+      char *restoffile_final = stringArrContents(restoffile);
+      fprintf(f, "%s", restoffile_final);
+      int pos = ftell(f);
+      ftruncate(fileno(f), pos);
+      done = 1;
+    }
+    lastlinecur = ftell(f);
+    i++;
+  }
+
+  if (done == 0) {
+    printf("provide a valid line number!\n");
+  }
+
+  stringArrFree(&restoffile);
+  fclose(f);
+}
+
+void delete_line(FILE *f, int line) {
+  rewind(f);
+
+  int i = 1;
+  char buff[1024];
+  long lastlinecur = 0;
+  int done = 0;
+
+  StringArr restoffile = emptyStringArrInit();
+
+  while ((fgets(buff, 1024, f) != NULL) && (done != 1)) {
+    if (line == i) {
+      while (fgets(buff, 1024, f) != NULL) {
+        stringArrAppend(&restoffile, buff);
+      }
+      fseek(f, lastlinecur, SEEK_SET);
       char *restoffile_final = stringArrContents(restoffile);
       fprintf(f, "%s", restoffile_final);
       int pos = ftell(f);
