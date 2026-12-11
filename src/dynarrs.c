@@ -3,7 +3,7 @@
 #include <string.h>
 #include "dynarrs.h"
 
-// CharArr : Struct that contains a char pointer and its capacity, acts as a dynamically sized array of characters the auto increases capacity when used with the following functions.
+// CharArr : Struct that contains a char pointer and its capacity, acts as a dynamically sized array of characters that auto increases capacity when used with the following functions.
 
 CharArr charArrInit(int capacity) {
   CharArr array;
