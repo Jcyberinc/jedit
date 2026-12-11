@@ -4,13 +4,14 @@
 #include <unistd.h>
 #include <termios.h>
 #include <signal.h>
+
 #include "jedit.h"
 #include "file_ops.h"
 #include "dynarrs.h"
 #include "misc.h"
 
 // global int for stupid "infinite append" signal handler
-int end_inf = 0;
+volatile int end_inf = 0;
 
 enum CMD {
   APPEND = 1,
@@ -174,10 +175,10 @@ void infinite_append(FILE *f) {
 
   while (!end_inf) {
     append_text(f);
-    f = fopen(filename, "r+");
+    f = fopen(filename, "r+"); // file needs to be reopened because append_text() closes it
   }
 
-  signal(SIGINT, SIG_DFL);
+  signal(SIGINT, SIG_DFL); // set the SIGINT handler back to the DeFauLt
 
   fclose(f);
 }
