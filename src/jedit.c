@@ -98,7 +98,7 @@ int main(int argc, char *argv[]) {
     }
   }
 
-  fun_prompt("jedit> ", 75000);
+  fun_print("jedit> ", 2, 500);
 
   while (1) {
     StringArr input_arr = stringArrFromInput();
@@ -112,7 +112,7 @@ int main(int argc, char *argv[]) {
 
     stringArrFree(&input_arr);
 
-    fun_prompt("jedit> ", 25000);
+    fun_print("jedit> ", 2, 150);
   }
 
   return 0;

@@ -1,7 +1,7 @@
 #ifndef FILE_OPS_H
 #define FILE_OPS_H
 
-void insert_from_input(FILE *f);
+void insert_from_input(FILE *f); // Inserts a line of text from the input at the current position of the cursor
 
 void append_text(FILE *f);  // Append text to end of file
 

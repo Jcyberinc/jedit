@@ -7,7 +7,7 @@ void cmdlist(); // Print list of valid commands
 
 int cmdparse(char command[10]); // Match command string to integer representation
 
-void cmdexecute(FILE *f, int command, int arg);
+void cmdexecute(FILE *f, int command, int arg); // Do stuff based on the command
 
 void arrowparse(); // WIP: Handle arrow inputs for command line history buffer
 
