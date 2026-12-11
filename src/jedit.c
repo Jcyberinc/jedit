@@ -167,7 +167,8 @@ void infinite_append(FILE *f) {
   // the stupid work around pt. 1 (register a signal so ctrl-c exits the mode)
   signal(SIGINT, &infinite_append_signal_handler);
 
-  printf("Press Ctrl+C and then [ENTER] to exit infinite append mode!\n");
+  fun_print("Press Ctrl+C and then [ENTER] to exit infinite append mode!", 2, 10);
+  printf("\n");
 
   while (!end_inf) {
     append_text(f);
