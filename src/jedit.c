@@ -9,6 +9,7 @@
 #include "dynarrs.h"
 #include "misc.h"
 
+// global int for stupid "infinite append" signal handler
 int end_inf = 0;
 
 enum CMD {
@@ -133,12 +134,20 @@ int main(int argc, char *argv[]) {
 
     stringArrFree(&input_arr);
 
+    // the stupid work around pt. 3 (if infinite mode was just ended, reset signal handler int and delete the errant final line)
+    if (end_inf) {
+      end_inf = 0;
+      f = fopen(argv[1], "r+");
+      delete_final_line(f);
+    }
+
     fun_print("jedit> ", 2, 150);
   }
 
   return 0;
 }
 
+// the stupid work around pt. 2 (signal handler sets the end_inf (End Infinite) variable to 1, exiting the while loop in the actual function)
 void infinite_append_signal_handler(int signum) {
   end_inf = 1;
 }
@@ -155,6 +164,7 @@ void infinite_append(FILE *f) {
   sprintf(proclnk, "/proc/self/fd/%d", fd);
   r = readlink(proclnk, filename, MAXSIZE);
 
+  // the stupid work around pt. 1 (register a signal so ctrl-c exits the mode)
   signal(SIGINT, &infinite_append_signal_handler);
 
   while (!end_inf) {
@@ -163,7 +173,7 @@ void infinite_append(FILE *f) {
   }
 
   signal(SIGINT, SIG_DFL);
-  end_inf = 0;
+
   fclose(f);
 }
 

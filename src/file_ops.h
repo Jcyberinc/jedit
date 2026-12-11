@@ -11,4 +11,6 @@ void insert_line(FILE *f, int line, int destructive); // Change the contents of 
 
 void delete_line(FILE *f, int line); // Delete a line from the file
 
+void delete_final_line(FILE *f); // Delete the final line from the file
+
 #endif
