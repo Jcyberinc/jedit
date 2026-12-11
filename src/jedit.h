@@ -9,6 +9,8 @@ int cmdparse(char command[10]); // Match command string to integer representatio
 
 void cmdexecute(FILE *f, int command, int arg); // Do stuff based on the command
 
+void infinite_append(FILE *f);
+
 void arrowparse(); // WIP: Handle arrow inputs for command line history buffer
 
 #endif

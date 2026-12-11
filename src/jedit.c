@@ -3,10 +3,13 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <termios.h>
+#include <signal.h>
 #include "jedit.h"
 #include "file_ops.h"
 #include "dynarrs.h"
 #include "misc.h"
+
+int end_inf = 0;
 
 enum CMD {
   APPEND = 1,
@@ -14,7 +17,8 @@ enum CMD {
   VIEW,
   VIEWLINE,
   EDIT,
-  INSERT
+  INSERT,
+  INFAPPEND
 };
 
 void cmdlist() {
@@ -24,6 +28,7 @@ void cmdlist() {
          "edit [linenumber]\n"
          "insert [linenumber]\n"
          "viewline [linenumber] (alias: vl)\n"
+         "infappend (alias: i)\n"
          "exit\n");
 }
 
@@ -40,6 +45,8 @@ int cmdparse(char command[10]) {
     return EDIT;
   } else if (strcmp(command, "insert") == 0) {
     return INSERT;
+  } else if ((strcmp(command, "infappend") == 0) || (strcmp(command, "i") == 0)) {
+    return INFAPPEND;
   } else {
     return 0;
   }
@@ -73,6 +80,9 @@ void cmdexecute(FILE *f, int command, int arg) {
     break;
   case VIEWLINE:
     view_contents(f, arg, 0);
+    break;
+  case INFAPPEND:
+    infinite_append(f);
     break;
   case PROGEXIT:
     fclose(f);
@@ -117,6 +127,35 @@ int main(int argc, char *argv[]) {
 
   return 0;
 }
+
+void infinite_append_signal_handler(int signum) {
+  end_inf = 1;
+}
+
+void infinite_append(FILE *f) {
+  // All of this nonsense gets the name of the file without me passing it because I'm LAZY!
+  // Stolen from https://stackoverflow.com/questions/11221186/how-do-i-find-a-filename-given-a-file-pointer
+  int fd = fileno(f);
+  int MAXSIZE = 0xFFF;
+  char proclnk[0xFFF];
+  char filename[0xFFF];
+  ssize_t r;
+
+  sprintf(proclnk, "/proc/self/fd/%d", fd);
+  r = readlink(proclnk, filename, MAXSIZE);
+
+  signal(SIGINT, &infinite_append_signal_handler);
+
+  while (!end_inf) {
+    append_text(f);
+    f = fopen(filename, "r+");
+  }
+
+  signal(SIGINT, SIG_DFL);
+  end_inf = 0;
+  fclose(f);
+}
+
 
 /* Potential idea for arrow parsing:
 Seperate prompt and typing logic into function (jedit> and the typing part)
