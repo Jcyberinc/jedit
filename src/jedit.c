@@ -128,7 +128,8 @@ int main(int argc, char *argv[]) {
 
     f = fopen(argv[1], "r+");
 
-    arg = 0;
+    arg = 0; // reset arg
+    command[0] = '\0'; // and reset command buffer
     sscanf(input, "%s %d", command, &arg);
     cmdexecute(f, cmdparse(command), arg);
 
@@ -155,14 +156,15 @@ void infinite_append_signal_handler(int signum) {
 void infinite_append(FILE *f) {
   // All of this nonsense gets the name of the file without me passing it because I'm LAZY!
   // Stolen from https://stackoverflow.com/questions/11221186/how-do-i-find-a-filename-given-a-file-pointer
-  int fd = fileno(f);
+  // Comments are my own explanation:
+  int fd = fileno(f); // get file descriptor from FILE pointer
   int MAXSIZE = 0xFFF;
   char proclnk[0xFFF];
   char filename[0xFFF];
   ssize_t r;
 
-  sprintf(proclnk, "/proc/self/fd/%d", fd);
-  r = readlink(proclnk, filename, MAXSIZE);
+  sprintf(proclnk, "/proc/self/fd/%d", fd); // set string, proclnk, to the symbolic link to the original file found in /proc/self/fd
+  r = readlink(proclnk, filename, MAXSIZE); // set string, filename, to the path linked to by the link stored in proclnk
 
   // the stupid work around pt. 1 (register a signal so ctrl-c exits the mode)
   signal(SIGINT, &infinite_append_signal_handler);

@@ -120,7 +120,6 @@ StringArr stringArrFromInput() {
 
   while (fgets(buff, 32, stdin) != NULL) {
     stringArrAppend(&array, buff);
-
     for (int i = 0; i < 32; i++) {
       if (buff[i] == '\n') {
         goto return_array;
