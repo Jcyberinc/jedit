@@ -10,6 +10,10 @@
 #include "dynarrs.h"
 #include "misc.h"
 
+#ifdef MAC
+#include <fcntl.h>
+#endif
+
 // global int for stupid "infinite append" signal handler
 volatile int end_inf = 0;
 
@@ -164,8 +168,13 @@ void infinite_append(FILE *f) {
   char filename[0xFFF];
   ssize_t r;
 
-  sprintf(proclnk, "/proc/self/fd/%d", fd); // set string, proclnk, to the symbolic link to the original file found in /proc/self/fd
-  r = readlink(proclnk, filename, MAXSIZE); // set string, filename, to the path linked to by the link stored in proclnk
+  #ifndef MAC
+    sprintf(proclnk, "/proc/self/fd/%d", fd); // set string, proclnk, to the symbolic link to the original file found in /proc/self/fd
+    r = readlink(proclnk, filename, MAXSIZE); // set string, filename, to the path linked to by the link stored in proclnk
+  #endif
+  #ifdef MAC
+    fcntl(fd, F_GETPATH, filename);
+  #endif
 
   // the stupid work around pt. 1 (register a signal so ctrl-c exits the mode)
   signal(SIGINT, &infinite_append_signal_handler);
