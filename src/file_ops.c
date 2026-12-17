@@ -47,9 +47,7 @@ void insert_line(FILE *f, int line, int destructive) {
     i++;
   }
 
-  if (done == 0) {
-    printf("provide a valid line number!\n");
-  }
+  if (done == 0) printf("provide a valid line number!\n");
 
   stringArrFree(&restoffile);
   fclose(f);
@@ -81,9 +79,7 @@ void delete_line(FILE *f, int line) {
     i++;
   }
 
-  if (done == 0) {
-    printf("provide a valid line number!\n");
-  }
+  if (done == 0) printf("provide a valid line number!\n");
 
   stringArrFree(&restoffile);
   fclose(f);
@@ -108,13 +104,7 @@ void view_contents(FILE *f, int line, int linecount) {
   char buff[end + 1];
   int i = 1;
   while (fgets(buff, end, f) != NULL) {
-    if ((line == 0) || (line == i)) {
-      if (linecount == 1) {
-        printf("%4d  %s", i, buff);
-      } else {
-        printf("%s", buff);
-      }
-    }
+    if ((line == 0) || (line == i)) (linecount == 1) ? printf("%4d  %s", i, buff) : printf("%s", buff);
     i++;
   }
   fclose(f);

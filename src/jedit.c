@@ -68,32 +68,16 @@ void cmdexecute(FILE *f, int command, int arg) {
     append_text(f);
     break;
   case EDIT:
-    if (arg == 0) {
-      printf("provide a valid line number!\n");
-    } else {
-      insert_line(f, arg, 1);
-    }
+    (arg != 0) ? insert_line(f, arg, 1) : printf("provide a valid line number!\n");
     break;
   case INSERT:
-    if (arg == 0) {
-      printf("provide a valid line number!\n");
-    } else {
-      insert_line(f, arg, 0);
-    }
+    (arg != 0) ? insert_line(f, arg, 0) : printf("provide a valid line number!\n");
     break;
   case DELETE:
-    if (arg == 0) {
-      printf("provide a valid line number!\n");
-    } else {
-      delete_line(f, arg);
-    }
+    (arg != 0) ? delete_line(f, arg) : printf("provide a valid line number!\n");
     break;
   case VIEW:
-    if ((arg == 1) || (arg == 0)) {
-      view_contents(f, 0, arg);
-    } else {
-      printf("Valid arguments are 0 and 1 (linecount disabled/enabled)\n");
-    }
+    ((arg == 1) || (arg == 0)) ? view_contents(f, 0, arg) : printf("Valid arguments are 0 and 1 (linecount disabled/enabled)\n");
     break;
   case VIEWLINE:
     view_contents(f, arg, 0);
