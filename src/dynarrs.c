@@ -3,6 +3,34 @@
 #include <string.h>
 #include "dynarrs.h"
 
+// IntArr : Struct that contains an int pointer and its capacity, acts as a dyanmically sized array of ints that auto increases capacity when used with the following functions.
+
+IntArr intArrInit(int capacity) {
+  IntArr array;
+  array.capacity = capacity;
+  array.ints = calloc(capacity, sizeof(int));
+  return array;
+}
+
+void intArrInsert(IntArr *array, int index, int i) {
+  while (index >= array->capacity) {
+    array->capacity = array->capacity * 2;
+    array->ints = realloc(array->ints, array->capacity*sizeof(int));
+  }
+  array->ints[index] = i;
+}
+
+int intArrGet(IntArr array, int index) {
+  return array.ints[index];
+}
+
+
+void intArrFree(IntArr *array) {
+  free(array->ints);
+  array->ints = NULL;
+  array->capacity = 0;
+}
+
 // CharArr : Struct that contains a char pointer and its capacity, acts as a dynamically sized array of characters that auto increases capacity when used with the following functions.
 
 CharArr charArrInit(int capacity) {

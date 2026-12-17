@@ -1,6 +1,19 @@
 #ifndef DYNARRS_H
 #define DYNARRS_H
 
+typedef struct IntArr {
+  int *ints;
+  int capacity;
+} IntArr;
+
+IntArr intArrInit(int capacity);
+
+void intArrInsert(IntArr *array, int index, int i);
+
+int intArrGet(IntArr array, int index);
+
+void intArrFree(IntArr *array);
+
 typedef struct CharArr {
   char *chars;
   int capacity;
