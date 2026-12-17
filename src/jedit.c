@@ -157,7 +157,7 @@ void infinite_append(FILE *f) {
     r = readlink(proclnk, filename, MAXSIZE); // set string, filename, to the path linked to by the link stored in proclnk
   #endif
   #ifdef MAC
-    fcntl(fd, F_GETPATH, filename);
+    fcntl(fd, F_GETPATH, filename); // the above code does not work on macOS, this does. despite the fcntl() call existing on Linux, the F_GETPATH option is not available
   #endif
 
   // the stupid work around pt. 1 (register a signal so ctrl-c exits the mode)
