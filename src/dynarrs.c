@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "dynarrs.h"
+#include "command_input.h"
 
 // IntArr : Struct that contains an int pointer and its capacity, acts as a dyanmically sized array of ints that auto increases capacity when used with the following functions.
 
@@ -146,6 +147,7 @@ StringArr stringArrFromInput() {
 
   char buff[32];
 
+  // while (smart_fgets(buff, 32) != NULL) {
   while (fgets(buff, 32, stdin) != NULL) {
     stringArrAppend(&array, buff);
     for (int i = 0; i < 32; i++) {
