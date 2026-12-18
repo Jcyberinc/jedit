@@ -36,13 +36,13 @@ void cmdlist() {
          "delete [linenumber]\n"
          "viewline [linenumber] (alias: vl)\n"
          "infappend (alias: i)\n"
-         "exit\n");
+         "exit (alias: q)\n");
 }
 
 int cmdparse(char command[10]) {
   if (strcmp(command, "append") == 0) {
     return APPEND;
-  } else if (strcmp(command, "exit") == 0) {
+  } else if ((strcmp(command, "exit") == 0) || (strcmp(command, "q") == 0)) {
     return PROGEXIT;
   } else if (strcmp(command, "view") == 0) {
     return VIEW;
