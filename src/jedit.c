@@ -13,18 +13,25 @@
 #include <fcntl.h>
 #endif
 
+#ifdef EXPERIMENTAL
+#include "exp/experimental.h"
+#endif
+
 // global int for stupid "infinite append" signal handler
 volatile int end_inf = 0;
 
 enum CMD {
   APPEND = 1,
-  PROGEXIT,
   VIEW,
   VIEWLINE,
   EDIT,
   INSERT,
   DELETE,
-  INFAPPEND
+  INFAPPEND,
+#ifdef EXPERIMENTAL
+  GRAMMARCHECK,
+#endif
+  PROGEXIT
 };
 
 void cmdlist() {
@@ -36,13 +43,16 @@ void cmdlist() {
          "delete [linenumber]\n"
          "viewline [linenumber] (alias: vl)\n"
          "infappend (alias: i)\n"
-         "exit (alias: q)\n");
+#ifdef EXPERIMENTAL
+         "grammarcheck (alias: gc)\n"
+#endif
+         "exit\n");
 }
 
 int cmdparse(char command[10]) {
   if (strcmp(command, "append") == 0) {
     return APPEND;
-  } else if ((strcmp(command, "exit") == 0) || (strcmp(command, "q") == 0)) {
+  } else if (strcmp(command, "exit") == 0) {
     return PROGEXIT;
   } else if (strcmp(command, "view") == 0) {
     return VIEW;
@@ -56,6 +66,10 @@ int cmdparse(char command[10]) {
     return DELETE;
   } else if ((strcmp(command, "infappend") == 0) || (strcmp(command, "i") == 0)) {
     return INFAPPEND;
+#ifdef EXPERIMENTAL
+  } else if ((strcmp(command, "grammarcheck") == 0) || (strcmp(command, "gc") == 0)) {
+    return GRAMMARCHECK;
+#endif
   } else {
     return 0;
   }
@@ -84,6 +98,11 @@ void cmdexecute(FILE *f, int command, int arg) {
   case INFAPPEND:
     infinite_append(f);
     break;
+#ifdef EXPERIMENTAL
+  case GRAMMARCHECK:
+    grammar_check(f);
+    break;
+#endif
   case PROGEXIT:
     fclose(f);
     exit(0);

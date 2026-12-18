@@ -8,6 +8,10 @@ else
 endif
 
 
+experimental: src/*.c src/exp/*.c src/*.h src/exp/*.h
+	gcc src/*.c src/exp/*.c -DMAC -DEXPERIMENTAL -o jedit
+
+
 clean:
 	rm jedit test
 
