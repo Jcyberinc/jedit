@@ -25,6 +25,13 @@ int intArrGet(IntArr array, int index) {
   return array.ints[index];
 }
 
+void push(IntArr *array, int i) {
+  for (int j = array->capacity - 1; j >= 0; j--) {
+    int n = intArrGet(array, j);
+    intArrInsert(array, j + 1, n);
+  }
+  intArrInsert(array, 0, i);
+}
 
 void intArrFree(IntArr *array) {
   free(array->ints);
