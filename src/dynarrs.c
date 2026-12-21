@@ -27,7 +27,7 @@ int intArrGet(IntArr array, int index) {
 
 void push(IntArr *array, int i) {
   for (int j = array->capacity - 1; j >= 0; j--) {
-    int n = intArrGet(array, j);
+    int n = intArrGet(*array, j);
     intArrInsert(array, j + 1, n);
   }
   intArrInsert(array, 0, i);
