@@ -8,6 +8,7 @@
 #include "file_ops.h"
 #include "dynarrs.h"
 #include "misc.h"
+#include "command_input.h"
 
 #ifdef MAC
 #include <fcntl.h>
@@ -130,8 +131,8 @@ int main(int argc, char *argv[]) {
   fun_print("jedit> ", 2, 500);
 
   while (1) {
-    StringArr input_arr = stringArrFromInput();
-    char *input = stringArrContents(input_arr);
+    CharArr input_arr = deluxe_input();
+    char *input = charArrContents(input_arr);
 
     f = fopen(argv[1], "r+");
 
@@ -140,7 +141,7 @@ int main(int argc, char *argv[]) {
     sscanf(input, "%s %d", command, &arg);
     cmdexecute(f, cmdparse(command), arg);
 
-    stringArrFree(&input_arr);
+    charArrFree(&input_arr);
 
     // the stupid work around pt. 3 (if infinite mode was just ended, reset signal handler int and delete the errant final line)
     if (end_inf) {

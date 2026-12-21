@@ -124,7 +124,6 @@ char* stringArrContents(StringArr array) {
   return charArrContents(array.array);
 }
 
-
 void stringArrFree(StringArr *array) {
   charArrFree(&(array->array));
   array->length = 0;
@@ -147,13 +146,11 @@ StringArr stringArrFromInput() {
 
   char buff[32];
 
-  // while (smart_fgets(buff, 32) != NULL) {
   while (fgets(buff, 32, stdin) != NULL) {
     stringArrAppend(&array, buff);
     for (int i = 0; i < 32; i++) {
       if (buff[i] == '\n') goto return_array;
     }
-
   }
 
   return_array:

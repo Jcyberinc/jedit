@@ -4,11 +4,12 @@
 #include <unistd.h>
 #include "dynarrs.h"
 #include "file_ops.h"
+#include "command_input.h"
 
 void insert_from_input(FILE *f) {
-  StringArr input = stringArrFromInput();
-  fprintf(f, "%s", stringArrContents(input));
-  stringArrFree(&input);
+  CharArr input = deluxe_input();
+  fprintf(f, "%s", charArrContents(input));
+  charArrFree(&input);
 }
 
 void append_text(FILE *f) {
