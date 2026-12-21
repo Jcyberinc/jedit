@@ -25,7 +25,7 @@ int intArrGet(IntArr array, int index) {
   return array.ints[index];
 }
 
-void push(IntArr *array, int i) {
+void intArrPush(IntArr *array, int i) {
   for (int j = array->capacity - 1; j >= 0; j--) {
     int n = intArrGet(*array, j);
     intArrInsert(array, j + 1, n);
@@ -74,7 +74,7 @@ void charArrInsert(CharArr *array, int index, char c) {
 }
 
 void charArrInsertString(CharArr *array, char *string, int offset) {
-  int length = strlen(string);
+  int length = strlen(string) + 1;
   for (int i = 0; i < length; i++) {
     charArrInsert(array, i + offset, string[i]);
   }

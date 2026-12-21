@@ -10,7 +10,7 @@ IntArr intArrInit(int capacity);
 
 void intArrInsert(IntArr *array, int index, int i);
 
-void push(IntArr *array, int i);
+void intArrPush(IntArr *array, int i);
 
 int intArrGet(IntArr array, int index);
 
