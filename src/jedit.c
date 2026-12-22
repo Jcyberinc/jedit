@@ -118,6 +118,8 @@ int main(int argc, char *argv[]) {
   char command[10];
   int arg;
 
+  CommandHistory cmds = ch_init();
+
   // Create file if needed
   FILE *f;
   if (!(access(argv[1], F_OK) == 0)) {
@@ -131,7 +133,7 @@ int main(int argc, char *argv[]) {
   fun_print("jedit> ", 2, 500);
 
   while (1) {
-    CharArr input_arr = deluxe_input();
+    CharArr input_arr = command_input(&cmds);
     char *input = charArrContents(input_arr);
 
     f = fopen(argv[1], "r+");
