@@ -18,8 +18,6 @@ Rework "file ops" to work with buffers, just read the initial file and then writ
 
 
 
-
-
 Old TO-DO LIST:
  - Make array sizes make sense (dynamic allocation and such)
  - Store commands as some sort of map and iterate over it where ideal.
@@ -31,3 +29,6 @@ Old TO-DO LIST:
  - Config file ~/.jedit/config
  - Clipboard
  - Undo
+
+Eventual goal?
+Seperate input parsing and command history library?
