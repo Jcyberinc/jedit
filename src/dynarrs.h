@@ -31,6 +31,8 @@ void charArrInsertString(CharArr *array, char *string, int offset);
 
 char charArrGet(CharArr array, int index);
 
+void charArrReplace(CharArr *array, char *string);
+
 char* charArrContents(CharArr array);
 
 void charArrFree(CharArr *array);

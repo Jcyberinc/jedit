@@ -88,6 +88,14 @@ char* charArrContents(CharArr array) {
   return array.chars;
 }
 
+void charArrReplace(CharArr *array, char *string) {
+  int length = strlen(string) + 1;
+  for (int i = 0; i < length; i++) {
+    charArrInsert(array, i, string[i]);
+  }
+  charArrInsert(array, length, '\0');
+}
+
 void charArrFree(CharArr *array) {
   free(array->chars);
   array->chars = NULL;

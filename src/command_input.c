@@ -69,8 +69,17 @@ CommandHistory ch_init() {
   return cmds;
 }
 
+StringArr ch_access(CommandHistory cmds, int i) {
+  if (i < cmds.size) {
+    int index = intArrGet(cmds.indices, i);
+    char *cmds_contents = charArrContents(cmds.text);
+    char *final = &cmds_contents[index];
+    return stringArrInit(final);
+  }
+}
+
 void ch_push(CommandHistory *cmds, char *command) {
-  int last_index = intArrGet(cmds->indices, 0);
+ int last_index = intArrGet(cmds->indices, 0);
   int i = last_index;
   char c = 'a';
   while (c != '\0') {
@@ -82,16 +91,25 @@ void ch_push(CommandHistory *cmds, char *command) {
   cmds->size++;
 }
 
-StringArr ch_access(CommandHistory cmds, int i) {
-  if (i < cmds.size) {
-    int index = intArrGet(cmds.indices, i);
-    char *cmds_contents = charArrContents(cmds.text);
-    char *final = &cmds_contents[index];
-    return stringArrInit(final);
+void replace_buffer(int *cur, int *max, CharArr *result, char *newcmd) {
+  while ((*cur) < (*max)) {
+    printf("\e[1C");
+    (*cur)++;
   }
+  while ((*cur) > 0) {
+    printf("\b");
+    printf(" ");
+    printf("\b");
+    (*cur)--;
+  }
+  *cur = strlen(newcmd) - 1;
+  *max = strlen(newcmd) - 1;
+  newcmd[strlen(newcmd) - 1] = '\0';
+  printf("%s", newcmd);
+  charArrReplace(result, newcmd);
 }
 
-void command_arrow_handler(int *cc, int *cur, int *max, int *cmd_i, char c, CommandHistory *cmds) {
+void command_arrow_handler(int *cc, int *cur, int *max, int *cmd_i, CharArr *result, char c, CommandHistory *cmds) {
   char c2, c3;
   if (c == 0x1b) {
     c2 = getchar();
@@ -102,23 +120,18 @@ void command_arrow_handler(int *cc, int *cur, int *max, int *cmd_i, char c, Comm
           if ((*cmd_i) < cmds->size) {
             StringArr cmd = ch_access(*cmds, *cmd_i);
             (*cmd_i)++;
-            printf(stringArrContents(cmd));
+            replace_buffer(cur, max, result, stringArrContents(cmd));
             stringArrFree(&cmd);
-              /*
-              replace current text on screen with the string and switch buffer to that
-              */
           }
           *cc = 1;
           break;
         case 0x42: // down
-          if ((*cmd_i) > 0) {
+          if ((*cmd_i) > 1) {
+            (*cmd_i)--;
             (*cmd_i)--;
             StringArr cmd = ch_access(*cmds, *cmd_i);
-            printf(stringArrContents(cmd));
+            replace_buffer(cur, max, result, stringArrContents(cmd));
             stringArrFree(&cmd);
-            /*
-            replace current text on screen with the string and switch buffer to that
-            */
           }
           *cc = 1;
           break;
@@ -140,6 +153,7 @@ void command_arrow_handler(int *cc, int *cur, int *max, int *cmd_i, char c, Comm
           break;
         }}
 }}
+
 
 CharArr deluxe_input() {
   CharArr result = charArrInit(2);
@@ -183,14 +197,14 @@ CharArr command_input(CommandHistory *cmds) {
   int cc = 0;
   while (1) {
     c = getchar();
-    command_arrow_handler(&cc, &cur, &max, &cmd_i, c, cmds);
+    command_arrow_handler(&cc, &cur, &max, &cmd_i, &result, c, cmds);
     CONTHANDLER(cc);
     backspace_handler(&cc, &cur, c);
     CONTHANDLER(cc);
     // enter
     if ((c == 0x0A) || (c == 0x0D)) {
-      charArrInsert(&result, max, '\n');
-      charArrInsert(&result, max + 1, '\0');
+      charArrInsert(&result, cur, '\n');
+      charArrInsert(&result, cur + 1, '\0');
       printf("\n");
       tcsetattr(0, TCSANOW, &oldtio);
       ch_push(cmds, charArrContents(result));
