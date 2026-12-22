@@ -3,12 +3,11 @@ c text editor project
 
 Current Status: Working with this design for as long as possible, however, the project desperately needs a bit of a rework
 
+Current Task: COMMAND HISTORY BUFFER AND INPUT PARSING
 
-Before rework:
-Implement termios command history buffer
-
-
-
+Next steps:
+Signal handler to ensure terminal doesnt get stuck in raw mode
+Actually implement command replacement from buffer
 
 
 
