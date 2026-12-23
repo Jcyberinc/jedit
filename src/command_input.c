@@ -4,6 +4,7 @@
 
 #include "command_input.h"
 #include "dynarrs.h"
+#include "misc.h"
 
 #define TERMSETUP(oldtio, newtio) ({\
   tcgetattr(0, &oldtio);\
@@ -105,7 +106,7 @@ void replace_buffer(int *cur, int *max, CharArr *result, char *newcmd) {
   *cur = strlen(newcmd) - 1;
   *max = strlen(newcmd) - 1;
   newcmd[strlen(newcmd) - 1] = '\0';
-  printf("%s", newcmd);
+  fun_print(newcmd, 2, 150);
   charArrReplace(result, newcmd);
 }
 
@@ -119,15 +120,14 @@ void command_arrow_handler(int *cc, int *cur, int *max, int *cmd_i, CharArr *res
         case 0x41: // up
           if ((*cmd_i) < cmds->size) {
             StringArr cmd = ch_access(*cmds, *cmd_i);
-            (*cmd_i)++;
+            if ((*cmd_i) != (cmds->size - 1)) (*cmd_i)++;
             replace_buffer(cur, max, result, stringArrContents(cmd));
             stringArrFree(&cmd);
           }
           *cc = 1;
           break;
         case 0x42: // down
-          if ((*cmd_i) > 1) {
-            (*cmd_i)--;
+          if ((*cmd_i) > 0) {
             (*cmd_i)--;
             StringArr cmd = ch_access(*cmds, *cmd_i);
             replace_buffer(cur, max, result, stringArrContents(cmd));
@@ -153,7 +153,6 @@ void command_arrow_handler(int *cc, int *cur, int *max, int *cmd_i, CharArr *res
           break;
         }}
 }}
-
 
 CharArr deluxe_input() {
   CharArr result = charArrInit(2);
